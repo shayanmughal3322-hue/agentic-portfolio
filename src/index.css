@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #0b1f3a;
+  --brand-secondary: #173b63;
+  --brand-accent: #22d3ee;
+  --brand-violet: #a78bfa;
+  --brand-gold: #d6a85a;
+}
+
+@layer base {
+  html {
+    font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-navy/10 bg-white/80 backdrop-blur-md shadow-card-light
+           dark:border-cyan-brand/15 dark:bg-navy-soft/55 dark:shadow-card-dark;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300
+           hover:border-royal/30 hover:shadow-lg
+           dark:hover:border-cyan-brand/40 dark:hover:shadow-cyan-soft;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold
+           text-navy bg-cyan-brand transition-all duration-200
+           hover:bg-cyan-brand/90 hover:shadow-cyan-soft active:scale-[0.98]
+           disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold
+           border border-royal/30 bg-white/70 text-navy transition-all duration-200
+           hover:border-royal hover:bg-royal/5
+           dark:border-cyan-brand/30 dark:bg-royal/30 dark:text-cloud
+           dark:hover:border-cyan-brand/60 dark:hover:bg-royal/55
+           active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold
+           bg-rose-600 text-white transition-all duration-200
+           hover:bg-rose-500 active:scale-[0.98]
+           disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-2.5 text-sm text-ink
+           placeholder:text-ink/40 transition-colors
+           focus:border-royal focus:outline-none focus:ring-2 focus:ring-cyan-brand/30
+           dark:border-white/15 dark:bg-navy-deep/70 dark:text-cloud dark:placeholder:text-cloud/35
+           dark:focus:border-cyan-brand;
+  }
+
+  .label-field {
+    @apply block text-xs font-semibold tracking-wide text-navy/80 dark:text-cloud/80 mb-1.5;
+  }
+}
+
+/* Subtle dot-grid backdrop for futuristic AI texture */
+.ai-grid-bg {
+  background-image: radial-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.light .ai-grid-bg,
+html:not(.dark) .ai-grid-bg {
+  background-image: radial-gradient(rgba(23, 59, 99, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Gradient headline text */
+.text-brand-gradient {
+  background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 60%, #d6a85a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .text-brand-gradient {
+  background: linear-gradient(135deg, #0b1f3a 0%, #173b63 55%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Urdu greeting line-height for Nastaliq legibility */
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', 'Montserrat', serif;
+  line-height: 2.1;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 59, 99, 0.35);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.25);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
